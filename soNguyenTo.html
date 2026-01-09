@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>In số nguyên tố</title>
+  </head>
+  <body>
+    <div id="display"></div>
+
+    <script>
+      let numbers = +prompt("Nhập số lượng số nguyên tố cần in:");
+      let count = 0;
+      let N = 2;
+      let mess = "";
+
+      while (count < numbers) {
+        let isGood = true;
+
+        for (let i = 2; i * i <= N; i++) {
+          if (N % i === 0) {
+            isGood = false;
+            break;
+          }
+        }
+
+        if (isGood) {
+          mess += N + " ";
+          count++;
+        }
+
+        N++; // Kiểm tra số tiếp theo 3 4
+      }
+
+      document.getElementById("display").innerHTML =
+        "Các số nguyên tố tìm được là: " + mess;
+    </script>
+  </body>
+</html>
